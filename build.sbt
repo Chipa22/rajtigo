@@ -91,6 +91,8 @@ lazy val adapters = (project in file("adapters"))
   .dependsOn(domain, application)
   .settings(
     name := "adapters",
+    libraryDependencies += "org.typelevel" %% "log4cats-slf4j" % log4catsVersion % Test,
+    libraryDependencies += "org.scalameta" %% "munit" % "1.1.1" % Test,
     libraryDependencies ++= circeDeps ++ Seq(
       "com.comcast"          %% "ip4s-core"        % ip4sVersion,
       "com.github.jwt-scala" %% "jwt-circe"        % jwtVersion,
